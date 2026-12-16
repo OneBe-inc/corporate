@@ -46,6 +46,12 @@ jobs:
           fi
       - run: npm test
         if: steps.publish.outputs.value == 'true'
+      - name: Include the original Business Hub verification file after tests
+        if: steps.publish.outputs.value == 'true'
+        run: |
+          file="verification/openai-business-profile-3b3ae4abf1f7e586388991a9d5c0e376015eb6df172498189e182fd4a760f854.html"
+          echo "de5cb744f83a661e8cf71ee8828b60cd0274feafa27d6ee0202de4171fe77831  $file" | sha256sum --check
+          cp "$file" dist/
       - name: Preserve verified note data for the isolated writer
         if: steps.note.outputs.changed == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
