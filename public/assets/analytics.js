@@ -2,6 +2,21 @@
 (() => {
   if (location.hostname !== 'onebe-create.com' || location.protocol !== 'https:') return;
   const measurementId = 'G-21K44SV7K0';
+  // Only fixed inbound placements. Never forward raw campaign or customer data.
+  const placement = (() => {
+    const params = new URL(location.href).searchParams;
+    const codes = params.getAll('ob_src');
+    if (codes.length !== 1 || ['gclid', 'dclid', 'utm_source', 'utm_medium', 'utm_campaign'].some(key => params.has(key))) return {};
+    const known = new Map([
+      ['threads_profile', ['threads', 'social']],
+      ['instagram_profile', ['instagram', 'social']],
+      ['gbp_profile', ['google', 'organic']],
+      ['gbp_post', ['google', 'organic']]
+    ]);
+    const pair = known.get(codes[0]);
+    if (!pair) return {};
+    return { campaign_source: pair[0], campaign_medium: pair[1], campaign_name: 'onebe_' + codes[0] };
+  })();
   const withoutParameters = value => {
     try { const parsed = new URL(value); return parsed.origin + parsed.pathname; }
     catch { return ''; }
@@ -10,6 +25,7 @@
   window.gtag = function () { window.dataLayer.push(arguments); };
   window.gtag('js', new Date());
   window.gtag('config', measurementId, {
+    ...placement,
     page_location: location.origin + location.pathname,
     page_referrer: withoutParameters(document.referrer),
     allow_google_signals: false,

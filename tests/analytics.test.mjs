@@ -43,3 +43,22 @@ test('contact navigation counts interest, never a lead, and ignores free-form UR
   assert.ok(!JSON.stringify(events).includes('private'));
   assert.ok(!events.some(x=>x[1]==='generate_lead'));
 });
+
+test('only fixed campaign codes are used on the LP and corporate site',()=>{
+  for(const file of ['../public/assets/analytics.js','../src/monthly/analytics.js']){
+    const script=fs.readFileSync(new URL(file,import.meta.url),'utf8');
+    const page='https://onebe-create.com/services/monthly/';
+    for(const [query,source] of [['threads_profile','threads'],['instagram_profile','instagram'],['gbp_profile','google'],['gbp_post','google'],['private',null],['threads_profile&ob_src=gbp_post',null],['threads_profile&gclid=private',null],['threads_profile&utm_source=private',null]]){
+      const window={addEventListener(){}};
+      const document={referrer:'',scripts:[],addEventListener(){},createElement:()=>({}),head:{appendChild(){}}};
+      vm.runInNewContext(script,{window,document,URL,Date,location:new URL(page+'?ob_src='+query+'&name=private#private')});
+      const configs=window.dataLayer.filter(x=>x[0]==='config');
+      assert.equal(configs.length,1);
+      const c=configs[0][2];
+      assert.equal(c.page_location,page);
+      assert.equal(c.campaign_source,source??undefined);
+      assert.equal(c.campaign_name,source?'onebe_'+query:undefined);
+      assert.ok(!JSON.stringify(window.dataLayer).includes('private'));
+    }
+  }
+});
