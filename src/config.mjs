@@ -5,7 +5,7 @@ export const site = {
   indexingEnabled: true,
   email: 'info@onebe-create.com',
   formEndpoint: 'https://formsubmit.co/ajax/info@onebe-create.com',
-  updated: '2026-10-19',
+  updated: '2026-12-30',
   profile: 'https://note.com/isseimasuya/n/n8f726bd15c72',
 };
 export const url = (path = '') => site.base + path.replace(/^\//, '');
@@ -21,5 +21,6 @@ export const organization = {
   '@context': 'https://schema.org', '@type': 'Organization',
   '@id': absolute() + '#organization', name: company.legalName, legalName: company.legalName, alternateName: 'OneBe',
   url: absolute(), email: site.email, logo: absolute('assets/logo.png'),
+  sameAs: ['https://www.instagram.com/onebe_inc/'],
   address: {'@type':'PostalAddress', postalCode:company.postalCode, addressRegion:company.prefecture, addressLocality:company.city, streetAddress:company.street, addressCountry:'JP'},
 };
