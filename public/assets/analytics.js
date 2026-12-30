@@ -6,6 +6,21 @@
   const placement = (() => {
     const params = new URL(location.href).searchParams;
     const codes = params.getAll('ob_src');
+    const posts = new Map([
+      ['0105_ontsugi', '/works/ontsugi/'], ['0108_card', '/services/business-card/'],
+      ['0112_logo', '/contact/'], ['0115_startup', '/services/'],
+      ['0119_soyokaze', '/works/soyokaze/'], ['0122_brochure', '/services/'],
+      ['0126_print', '/contact/'], ['0129_web', '/contact/']
+    ]);
+    const content = params.get('utm_content');
+    const only = (k, v) => params.getAll(k).length === 1 && params.get(k) === v;
+    if (!codes.length && !params.has('gclid') && !params.has('dclid') &&
+        only('utm_source', 'google') && only('utm_medium', 'organic') &&
+        only('utm_campaign', 'gbp_202701') && only('utm_content', content) &&
+        posts.get(content) === location.pathname) {
+      return { campaign_source: 'google', campaign_medium: 'organic',
+        campaign_name: 'gbp_202701', campaign_content: content };
+    }
     if (codes.length !== 1 || ['gclid', 'dclid', 'utm_source', 'utm_medium', 'utm_campaign'].some(key => params.has(key))) return {};
     const known = new Map([
       ['threads_profile', ['threads', 'social']],

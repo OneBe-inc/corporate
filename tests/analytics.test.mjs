@@ -62,3 +62,13 @@ test('only fixed campaign codes are used on the LP and corporate site',()=>{
     }
   }
 });
+test('GBP monthly posts require exact campaign, content and landing path',()=>{
+  const query='?utm_source=google&utm_medium=organic&utm_campaign=gbp_202701&utm_content=';
+  const page='https://onebe-create.com/contact/'+query;
+  const config=url=>run(url).calls.find(x=>x[0]==='config')[2];
+  assert.equal(config(page+'0112_logo').campaign_content,'0112_logo');
+  for(const url of [page+'bad',page+'0105_ontsugi',page+'0112_logo&utm_content=private',page+'0112_logo&gclid=x',page.replace('organic','cpc')+'0112_logo']){
+    assert.equal(config(url).campaign_content,undefined);
+  }
+  assert.ok(!JSON.stringify(config(page+'0129_web&email=private')).includes('private'));
+});
