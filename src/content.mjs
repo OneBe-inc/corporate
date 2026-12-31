@@ -1,11 +1,11 @@
 import {topicOptions} from '../public/assets/form.mjs';
 export const services = [
   {id:'direction', name:'ブランドの方向性', en:'BRAND DIRECTION', image:'directionWork', topic:'ブランドの方向性', when:'自社の強みや、これからの伝え方を整理したい。', description:'事業の背景や大切にしている想いを伺い、誰に何を届けるのかを一緒に整理します。言葉と表現のよりどころをつくります。', scope:['ヒアリング・課題整理','理念やメッセージの言語化','伝える相手・方向性の整理']},
-  {id:'logo', name:'ロゴ・ビジュアル', en:'LOGO & VISUAL', image:'logoWork', topic:'ロゴ・印刷物などの制作', when:'事業の想いを、ひと目で伝わる印にしたい。', description:'事業の背景と使われる場面を踏まえ、ロゴやブランドの見え方を設計します。紙、Web、サインへの展開も考えてつくります。', scope:['ロゴデザイン','色・書体・基本表現','媒体への展開']},
+  {id:'logo', name:'ロゴ・ビジュアル', en:'LOGO & VISUAL', image:'logoWork', topic:'ロゴ制作', when:'事業の想いを、ひと目で伝わる印にしたい。', description:'事業の背景と使われる場面を踏まえ、ロゴやブランドの見え方を設計します。紙、Web、サインへの展開も考えてつくります。', scope:['ロゴデザイン','色・書体・基本表現','媒体への展開']},
   {id:'web', name:'Webサイト', en:'WEB DESIGN', image:'webWork', topic:'Webサイト制作', when:'会社やサービスを知ってもらい、相談につなげたい。', description:'情報の整理からデザイン、実装まで。訪れた人が必要な情報に迷わずたどり着けるWebサイトをつくります。', scope:['コーポレート・サービスサイト','情報設計・デザイン・実装','公開後の更新相談']},
   {id:'print', name:'印刷物・グラフィック', en:'GRAPHIC DESIGN', image:'printWork', topic:'ロゴ・印刷物などの制作', when:'手に取る人に、事業の魅力をきちんと届けたい。', description:'会社案内、パンフレット、名刺、チラシなど。使う場面と届ける相手から考え、言葉とビジュアルを整えます。', scope:['パンフレット・会社案内','名刺・ショップカード','チラシ・ポスター']},
-  {id:'sign', name:'広告・サイン', en:'SIGN & ADVERTISING', image:'signWork', topic:'その他', when:'街や施設の中でも、自分たちらしさを伝えたい。', description:'看板や交通広告など、見られる距離や時間を踏まえて設計します。伝える内容と、必要な情報の優先順位を整理します。', scope:['看板・案内サイン','駅広告・ポスター','掲出面のデザイン']},
-  {id:'space', name:'店舗・表現の監修', en:'SPACE & DIRECTION', image:'spaceWork', topic:'その他', when:'店舗や制作物全体に、一貫した印象を持たせたい。', description:'店舗や各種制作物、メディアの表現をブランドの方向性に合わせて整えます。役割分担と対応範囲を確認しながら進めます。', scope:['店舗のデザイン・表現整理','制作物の表現監修','メディアの方向性の監修']},
+  {id:'sign', name:'広告・サイン', en:'SIGN & ADVERTISING', image:'signWork', topic:'看板・広告デザイン', when:'街や施設の中でも、自分たちらしさを伝えたい。', description:'看板や交通広告など、見られる距離や時間を踏まえて設計します。伝える内容と、必要な情報の優先順位を整理します。', scope:['看板・案内サイン','駅広告・ポスター','掲出面のデザイン']},
+  {id:'space', name:'店舗・表現の監修', en:'SPACE & DIRECTION', image:'spaceWork', topic:'店舗・ブランド表現の監修', when:'店舗や制作物全体に、一貫した印象を持たせたい。', description:'店舗や各種制作物、メディアの表現をブランドの方向性に合わせて整えます。役割分担と対応範囲を確認しながら進めます。', scope:['店舗のデザイン・表現整理','制作物の表現監修','メディアの方向性の監修']},
 ];
 export const packages = [
   {id:'startup',name:'創業パッケージ',en:'START YOUR BUSINESS',image:'startup',lead:'事業のはじまりに、伝える準備を。',description:'ロゴ、名刺、Webなど、創業時に必要なものを一緒に整理。優先順位をつけて、事業の最初の一歩を形にします。',for:'これから事業を始める方、独立に合わせて見え方を整えたい方。',points:['事業と届けたい相手の整理','必要な制作物と優先順位の検討','ロゴ・紙・Webなどの制作'],conditions:'制作物の種類・点数、スケジュール、修正範囲、データの引き渡し方法を確認し、お見積もりします。'},

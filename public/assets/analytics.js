@@ -51,8 +51,8 @@
     if(!anchor)return;
     let target;try{target=new URL(anchor.href,location.href);}catch{return;}
     if(target.origin!==location.origin||target.pathname!=='/contact/'||location.pathname==='/contact/')return;
-    const serviceMap={'ロゴ制作':'logo','名刺制作':'business_card','チラシ・ポスター制作':'flyer'};
-    window.gtag('event','contact_click',{service_type:serviceMap[target.searchParams.get('topic')]||'other',source_path:location.pathname,transport_type:'beacon'});
+    const serviceMap={'ロゴ制作':'logo','名刺制作':'business_card','チラシ・ポスター制作':'flyer','ブランドの方向性':'brand_direction','ロゴ・印刷物などの制作':'graphic','Webサイト制作':'web','創業パッケージ':'startup','定額Webサービス':'monthly','OneBeレター':'letter','パンフレット・会社案内制作':'brochure','看板・広告デザイン':'sign','店舗・ブランド表現の監修':'direction','デザイン顧問':'advisory','SNS運用':'sns','LINE公式アカウント構築':'line','写真撮影':'photo','動画制作':'video','複数の制作・サービスをまとめて相談':'multiple','まだ決まっていない':'undecided','その他':'other'};
+    window.gtag('event','contact_click',{service_type:Object.hasOwn(serviceMap,target.searchParams.get('topic'))?serviceMap[target.searchParams.get('topic')]:'other',source_path:location.pathname,transport_type:'beacon'});
   });
   const script = document.createElement('script');
   script.async = true;

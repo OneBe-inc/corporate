@@ -7,3 +7,14 @@ test('provider must explicitly report success',()=>{assert.equal(isSuccess({succ
 
 test('inquiry type is required and sales proposals do not require or retain service topics',()=>{assert.equal(validateDraft({...valid,inquiryType:''}).valid,false);const result=validateDraft({...valid,inquiryType:inquiryTypes[2],topics:['名刺制作']});assert.equal(result.valid,true);assert.deepEqual(result.data.topics,[]);const payload=contactPayload(result.data);assert.equal(payload['お問い合わせ区分'],inquiryTypes[2]);assert.equal(payload['相談したいこと'],'該当なし');assert.equal(payload._subject,'【OneBe】営業・サービスのご提案');});
 test('segmentation survives saved drafts and receipt payload; old drafts remain usable',()=>{const draft={...valid,topics:['名刺制作']};const restored=readStored(JSON.stringify({savedAt:1000,data:draft}),2000);assert.equal(restored.inquiryType,inquiryTypes[0]);assert.ok(contactPayload(restored)._subject.includes('名刺制作'));const {inquiryType,...legacy}=valid;assert.equal(readStored(JSON.stringify({savedAt:1000,data:legacy}),2000).inquiryType,inquiryTypes[0]);});
+
+test('service inquiry topics survive validation, receipt and lead attribution',async()=>{
+  const {topicOptions,acceptedLeadEvent}=await import('../public/assets/form.mjs');
+  for(const [topic,code] of Object.entries({"パンフレット・会社案内制作":"brochure","看板・広告デザイン":"sign","店舗・ブランド表現の監修":"direction","デザイン顧問":"advisory","SNS運用":"sns","LINE公式アカウント構築":"line","写真撮影":"photo","動画制作":"video"})){
+    const draft={...valid,topics:[topic]};
+    assert.ok(topicOptions.includes(topic));
+    assert.ok(validateDraft(draft).valid);
+    assert.ok(contactPayload(draft)._subject.includes(topic));
+    assert.equal(acceptedLeadEvent(true,{success:true},[topic],draft.inquiryType).service_type,code);
+  }
+});
